@@ -1,0 +1,1455 @@
+{
+  "api_name": "trackhs",
+  "base_url": "https://api.trackhs.com",
+  "description": "CLI for trackhs",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "mcp": {
+    "endpoint_tools": "hidden",
+    "orchestration": "code"
+  },
+  "auth": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "format": "Basic {TRACKHS_API_TOKEN}",
+    "env_vars": [
+      "TRACKHS_API_TOKEN"
+    ],
+    "env_var_specs": [
+      {
+        "name": "TRACKHS_API_TOKEN",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "accounting_get_transaction",
+      "description": "Get an accounting transaction by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/accounting/transactions/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The transaction identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "accounting_list_accounts",
+      "description": "List accounting accounts. Returns array.",
+      "method": "GET",
+      "path": "/pms/accounting/accounts",
+      "params": []
+    },
+    {
+      "name": "accounting_list_transactions",
+      "description": "List accounting transactions. Optional: page, size. Returns array.",
+      "method": "GET",
+      "path": "/pms/accounting/transactions",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "location": "query",
+          "description": "Page size"
+        }
+      ]
+    },
+    {
+      "name": "amenities_create",
+      "description": "Create an amenity. Optional: name.",
+      "method": "POST",
+      "path": "/pms/amenities",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Amenity name"
+        }
+      ]
+    },
+    {
+      "name": "amenities_get",
+      "description": "Get an amenity by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/amenities/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The amenity identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "amenities_list",
+      "description": "List all amenities. Returns array.",
+      "method": "GET",
+      "path": "/pms/amenities",
+      "params": []
+    },
+    {
+      "name": "booking_fees_create",
+      "description": "Create a booking fee. Optional: name, amount.",
+      "method": "POST",
+      "path": "/pms/booking-fees",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Fee name"
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "location": "body",
+          "description": "Fee amount"
+        }
+      ]
+    },
+    {
+      "name": "booking_fees_get",
+      "description": "Get a booking fee by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/booking-fees/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The booking fee identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_fees_list",
+      "description": "List all booking fees. Returns array.",
+      "method": "GET",
+      "path": "/pms/booking-fees",
+      "params": []
+    },
+    {
+      "name": "channels_get",
+      "description": "Get a channel by ID. Required: id.",
+      "method": "GET",
+      "path": "/channels/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The channel identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "channels_list",
+      "description": "List all channels. Returns array.",
+      "method": "GET",
+      "path": "/channels",
+      "params": []
+    },
+    {
+      "name": "charges_create",
+      "description": "Create a charge. Optional: folio_id, amount, description.",
+      "method": "POST",
+      "path": "/pms/charges",
+      "params": [
+        {
+          "name": "folio_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Folio ID"
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "location": "body",
+          "description": "Charge amount"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Charge description"
+        }
+      ]
+    },
+    {
+      "name": "charges_get",
+      "description": "Get a charge by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/charges/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The charge identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "charges_list",
+      "description": "List all charges. Optional: folio_id. Returns array.",
+      "method": "GET",
+      "path": "/pms/charges",
+      "params": [
+        {
+          "name": "folio_id",
+          "type": "integer",
+          "location": "query",
+          "description": "Filter by folio ID"
+        }
+      ]
+    },
+    {
+      "name": "checks_create",
+      "description": "Create a check. Optional: amount, payee.",
+      "method": "POST",
+      "path": "/pms/checks",
+      "params": [
+        {
+          "name": "amount",
+          "type": "number",
+          "location": "body",
+          "description": "Check amount"
+        },
+        {
+          "name": "payee",
+          "type": "string",
+          "location": "body",
+          "description": "Payee name"
+        }
+      ]
+    },
+    {
+      "name": "checks_get",
+      "description": "Get a check by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/checks/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The check identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "checks_list",
+      "description": "List all checks. Returns array.",
+      "method": "GET",
+      "path": "/pms/checks",
+      "params": []
+    },
+    {
+      "name": "crm_create_contact",
+      "description": "Create a CRM contact. Optional: first_name, last_name, email.",
+      "method": "POST",
+      "path": "/crm/contacts",
+      "params": [
+        {
+          "name": "first_name",
+          "type": "string",
+          "location": "body",
+          "description": "First name"
+        },
+        {
+          "name": "last_name",
+          "type": "string",
+          "location": "body",
+          "description": "Last name"
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "location": "body",
+          "description": "Email address"
+        }
+      ]
+    },
+    {
+      "name": "crm_get_contact",
+      "description": "Get a CRM contact by ID. Required: id.",
+      "method": "GET",
+      "path": "/crm/contacts/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The contact identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "crm_list_contacts",
+      "description": "List CRM contacts. Optional: page, size. Returns array.",
+      "method": "GET",
+      "path": "/crm/contacts",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "location": "query",
+          "description": "Page size"
+        }
+      ]
+    },
+    {
+      "name": "crm_update_contact",
+      "description": "Update a CRM contact. Required: id. Optional: first_name, last_name, email.",
+      "method": "PUT",
+      "path": "/crm/contacts/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The contact identifier",
+          "required": true
+        },
+        {
+          "name": "first_name",
+          "type": "string",
+          "location": "body",
+          "description": "First name"
+        },
+        {
+          "name": "last_name",
+          "type": "string",
+          "location": "body",
+          "description": "Last name"
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "location": "body",
+          "description": "Email address"
+        }
+      ]
+    },
+    {
+      "name": "date_groups_create",
+      "description": "Create a date group. Optional: name.",
+      "method": "POST",
+      "path": "/pms/date-groups",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Date group name"
+        }
+      ]
+    },
+    {
+      "name": "date_groups_get",
+      "description": "Get a date group by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/date-groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The date group identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "date_groups_list",
+      "description": "List all date groups. Returns array.",
+      "method": "GET",
+      "path": "/pms/date-groups",
+      "params": []
+    },
+    {
+      "name": "deposits_create",
+      "description": "Create a deposit. Optional: amount, reservation_id.",
+      "method": "POST",
+      "path": "/pms/accounting/deposits",
+      "params": [
+        {
+          "name": "amount",
+          "type": "number",
+          "location": "body",
+          "description": "Deposit amount"
+        },
+        {
+          "name": "reservation_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Associated reservation"
+        }
+      ]
+    },
+    {
+      "name": "deposits_get",
+      "description": "Get a deposit by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/accounting/deposits/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The deposit identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "deposits_list",
+      "description": "List all deposits. Optional: page. Returns array.",
+      "method": "GET",
+      "path": "/pms/accounting/deposits",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        }
+      ]
+    },
+    {
+      "name": "documents_create",
+      "description": "Create a document. Optional: name, content.",
+      "method": "POST",
+      "path": "/pms/documents",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Document name"
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "location": "body",
+          "description": "Document content"
+        }
+      ]
+    },
+    {
+      "name": "documents_get",
+      "description": "Get a document by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/documents/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The document identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "documents_list",
+      "description": "List all documents. Returns array.",
+      "method": "GET",
+      "path": "/pms/documents",
+      "params": []
+    },
+    {
+      "name": "folios_create",
+      "description": "Create a folio. Optional: reservation_id.",
+      "method": "POST",
+      "path": "/pms/folios",
+      "params": [
+        {
+          "name": "reservation_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Reservation ID"
+        }
+      ]
+    },
+    {
+      "name": "folios_get",
+      "description": "Get a folio by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/folios/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The folio identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "folios_list",
+      "description": "List all folios. Optional: page, size. Returns array.",
+      "method": "GET",
+      "path": "/pms/folios",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "location": "query",
+          "description": "Page size"
+        }
+      ]
+    },
+    {
+      "name": "groups_create",
+      "description": "Create a group. Optional: name.",
+      "method": "POST",
+      "path": "/pms/groups",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Group name"
+        }
+      ]
+    },
+    {
+      "name": "groups_get",
+      "description": "Get a group by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The group identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "groups_list",
+      "description": "List all groups. Returns array.",
+      "method": "GET",
+      "path": "/pms/groups",
+      "params": []
+    },
+    {
+      "name": "guest_communications_create",
+      "description": "Send a guest communication. Optional: reservation_id, subject, body.",
+      "method": "POST",
+      "path": "/guest-communications",
+      "params": [
+        {
+          "name": "reservation_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Reservation ID"
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "location": "body",
+          "description": "Message subject"
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "location": "body",
+          "description": "Message body"
+        }
+      ]
+    },
+    {
+      "name": "guest_communications_get",
+      "description": "Get a guest communication by ID. Required: id.",
+      "method": "GET",
+      "path": "/guest-communications/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The communication identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "guest_communications_list",
+      "description": "List all guest communications. Optional: page. Returns array.",
+      "method": "GET",
+      "path": "/guest-communications",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        }
+      ]
+    },
+    {
+      "name": "housekeeping_create_task",
+      "description": "Create a housekeeping task. Optional: unit_id, scheduled_date.",
+      "method": "POST",
+      "path": "/pms/housekeeping/tasks",
+      "params": [
+        {
+          "name": "unit_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Unit ID"
+        },
+        {
+          "name": "scheduled_date",
+          "type": "string",
+          "location": "body",
+          "description": "Scheduled date"
+        }
+      ]
+    },
+    {
+      "name": "housekeeping_get_task",
+      "description": "Get a housekeeping task by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/housekeeping/tasks/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The task identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "housekeeping_list_tasks",
+      "description": "List housekeeping tasks. Optional: page, status. Returns array.",
+      "method": "GET",
+      "path": "/pms/housekeeping/tasks",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by task status"
+        }
+      ]
+    },
+    {
+      "name": "housekeeping_update_task",
+      "description": "Update a housekeeping task. Required: id. Optional: status.",
+      "method": "PUT",
+      "path": "/pms/housekeeping/tasks/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The task identifier",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "body",
+          "description": "Task status"
+        }
+      ]
+    },
+    {
+      "name": "maintenance_create_work_order",
+      "description": "Create a work order. Optional: unit_id, description, priority.",
+      "method": "POST",
+      "path": "/pms/maintenance/work-orders",
+      "params": [
+        {
+          "name": "unit_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Unit ID"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Issue description"
+        },
+        {
+          "name": "priority",
+          "type": "string",
+          "location": "body",
+          "description": "Priority level"
+        }
+      ]
+    },
+    {
+      "name": "maintenance_get_work_order",
+      "description": "Get a work order by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/maintenance/work-orders/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The work order identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "maintenance_list_work_orders",
+      "description": "List maintenance work orders. Optional: page, status. Returns array.",
+      "method": "GET",
+      "path": "/pms/maintenance/work-orders",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by status"
+        }
+      ]
+    },
+    {
+      "name": "maintenance_update_work_order",
+      "description": "Update a work order. Required: id. Optional: status.",
+      "method": "PUT",
+      "path": "/pms/maintenance/work-orders/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The work order identifier",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "body",
+          "description": "Work order status"
+        }
+      ]
+    },
+    {
+      "name": "node_types_get",
+      "description": "Get a node type by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/node-types/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The node type identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "node_types_list",
+      "description": "List all node types. Returns array.",
+      "method": "GET",
+      "path": "/pms/node-types",
+      "params": []
+    },
+    {
+      "name": "nodes_create",
+      "description": "Create a new node. Optional: name, type_id.",
+      "method": "POST",
+      "path": "/pms/nodes",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Node name"
+        },
+        {
+          "name": "type_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Node type ID"
+        }
+      ]
+    },
+    {
+      "name": "nodes_get",
+      "description": "Get a node by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/nodes/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The node identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "nodes_list",
+      "description": "List all nodes. Optional: page, size. Returns array.",
+      "method": "GET",
+      "path": "/pms/nodes",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "location": "query",
+          "description": "Page size"
+        }
+      ]
+    },
+    {
+      "name": "nodes_update",
+      "description": "Update a node. Required: id. Optional: name.",
+      "method": "PUT",
+      "path": "/pms/nodes/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The node identifier",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Node name"
+        }
+      ]
+    },
+    {
+      "name": "owners_create",
+      "description": "Create a new owner. Optional: name, email.",
+      "method": "POST",
+      "path": "/pms/owners",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Owner name"
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "location": "body",
+          "description": "Owner email"
+        }
+      ]
+    },
+    {
+      "name": "owners_get",
+      "description": "Get an owner by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/owners/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The owner identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "owners_list",
+      "description": "List all owners. Optional: page, size. Returns array.",
+      "method": "GET",
+      "path": "/pms/owners",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "location": "query",
+          "description": "Page size"
+        }
+      ]
+    },
+    {
+      "name": "payment_methods_create",
+      "description": "Create a payment method. Optional: name.",
+      "method": "POST",
+      "path": "/pms/payment-methods",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Payment method name"
+        }
+      ]
+    },
+    {
+      "name": "payment_methods_get",
+      "description": "Get a payment method by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/payment-methods/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The payment method identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "payment_methods_list",
+      "description": "List all payment methods. Returns array.",
+      "method": "GET",
+      "path": "/pms/payment-methods",
+      "params": []
+    },
+    {
+      "name": "payment_types_get",
+      "description": "Get a payment type by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/payment-types/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The payment type identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "payment_types_list",
+      "description": "List all payment types. Returns array.",
+      "method": "GET",
+      "path": "/pms/payment-types",
+      "params": []
+    },
+    {
+      "name": "promo_codes_create",
+      "description": "Create a promo code. Optional: code, discount.",
+      "method": "POST",
+      "path": "/pms/promo-codes",
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "location": "body",
+          "description": "Promo code string"
+        },
+        {
+          "name": "discount",
+          "type": "number",
+          "location": "body",
+          "description": "Discount amount or percentage"
+        }
+      ]
+    },
+    {
+      "name": "promo_codes_get",
+      "description": "Get a promo code by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/promo-codes/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The promo code identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "promo_codes_list",
+      "description": "List all promo codes. Returns array.",
+      "method": "GET",
+      "path": "/pms/promo-codes",
+      "params": []
+    },
+    {
+      "name": "quotes_create",
+      "description": "Create a quote. Optional: arrival, departure, unit_id.",
+      "method": "POST",
+      "path": "/pms/quotes",
+      "params": [
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Arrival date"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "body",
+          "description": "Departure date"
+        },
+        {
+          "name": "unit_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Unit ID"
+        }
+      ]
+    },
+    {
+      "name": "quotes_get",
+      "description": "Get a quote by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/quotes/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The quote identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "quotes_list",
+      "description": "List all quotes. Returns array.",
+      "method": "GET",
+      "path": "/pms/quotes",
+      "params": []
+    },
+    {
+      "name": "quotes_v2_create",
+      "description": "Create a quote (v2). Optional: arrival, departure, unit_id.",
+      "method": "POST",
+      "path": "/v2/pms/quotes",
+      "params": [
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Arrival date"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "body",
+          "description": "Departure date"
+        },
+        {
+          "name": "unit_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Unit ID"
+        }
+      ]
+    },
+    {
+      "name": "quotes_v2_get",
+      "description": "Get a quote by ID (v2). Required: id.",
+      "method": "GET",
+      "path": "/v2/pms/quotes/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The quote identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "quotes_v2_list",
+      "description": "List all quotes (v2). Returns array.",
+      "method": "GET",
+      "path": "/v2/pms/quotes",
+      "params": []
+    },
+    {
+      "name": "rate_types_get",
+      "description": "Get a rate type by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/rate-types/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The rate type identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rate_types_list",
+      "description": "List all rate types. Returns array.",
+      "method": "GET",
+      "path": "/pms/rate-types",
+      "params": []
+    },
+    {
+      "name": "rates_create",
+      "description": "Create a rate. Optional: node_id, amount, date.",
+      "method": "POST",
+      "path": "/pms/rates",
+      "params": [
+        {
+          "name": "node_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Node ID"
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "location": "body",
+          "description": "Rate amount"
+        },
+        {
+          "name": "date",
+          "type": "string",
+          "location": "body",
+          "description": "Rate date"
+        }
+      ]
+    },
+    {
+      "name": "rates_get",
+      "description": "Get a rate by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/rates/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The rate identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rates_list",
+      "description": "List all rates. Optional: node_id. Returns array.",
+      "method": "GET",
+      "path": "/pms/rates",
+      "params": [
+        {
+          "name": "node_id",
+          "type": "integer",
+          "location": "query",
+          "description": "Filter by node ID"
+        }
+      ]
+    },
+    {
+      "name": "reservations_create",
+      "description": "Create a new reservation. Optional: arrival, departure, unit_id (plus 1 more).",
+      "method": "POST",
+      "path": "/pms/reservations",
+      "params": [
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Arrival date"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "body",
+          "description": "Departure date"
+        },
+        {
+          "name": "unit_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Unit identifier"
+        },
+        {
+          "name": "contact_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Contact identifier"
+        }
+      ]
+    },
+    {
+      "name": "reservations_get",
+      "description": "Get a reservation by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/reservations/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The reservation identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservations_list",
+      "description": "List all reservations. Optional: page, size, arrival_start (plus 2 more). Returns array.",
+      "method": "GET",
+      "path": "/pms/reservations",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "location": "query",
+          "description": "Page size"
+        },
+        {
+          "name": "arrival_start",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by arrival date start (YYYY-MM-DD)"
+        },
+        {
+          "name": "arrival_end",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by arrival date end (YYYY-MM-DD)"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by reservation status"
+        }
+      ]
+    },
+    {
+      "name": "reservations_update",
+      "description": "Update a reservation. Required: id. Optional: arrival, departure.",
+      "method": "PUT",
+      "path": "/pms/reservations/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The reservation identifier",
+          "required": true
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Arrival date"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "body",
+          "description": "Departure date"
+        }
+      ]
+    },
+    {
+      "name": "reservations_v2_breakdown",
+      "description": "Get reservation breakdown. Required: id.",
+      "method": "GET",
+      "path": "/v2/pms/reservations/{id}/breakdown",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The reservation identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservations_v2_get",
+      "description": "Get a reservation by ID (v2). Required: id.",
+      "method": "GET",
+      "path": "/v2/pms/reservations/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The reservation identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "reservations_v2_import",
+      "description": "Import reservations. Optional: reservations.",
+      "method": "POST",
+      "path": "/v2/pms/reservations/import",
+      "params": [
+        {
+          "name": "reservations",
+          "type": "array",
+          "location": "body",
+          "description": "Array of reservation objects"
+        }
+      ]
+    },
+    {
+      "name": "reservations_v2_list",
+      "description": "List all reservations (v2). Optional: page, size. Returns array.",
+      "method": "GET",
+      "path": "/v2/pms/reservations",
+      "params": [
+        {
+          "name": "page",
+          "type": "integer",
+          "location": "query",
+          "description": "Page number"
+        },
+        {
+          "name": "size",
+          "type": "integer",
+          "location": "query",
+          "description": "Page size"
+        }
+      ]
+    },
+    {
+      "name": "sales_links_create",
+      "description": "Create a sales link. Optional: contact_id, url.",
+      "method": "POST",
+      "path": "/crm/sales-links",
+      "params": [
+        {
+          "name": "contact_id",
+          "type": "integer",
+          "location": "body",
+          "description": "Contact ID"
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "location": "body",
+          "description": "Sales link URL"
+        }
+      ]
+    },
+    {
+      "name": "sales_links_get",
+      "description": "Get a sales link by ID. Required: id.",
+      "method": "GET",
+      "path": "/crm/sales-links/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The sales link identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "sales_links_list",
+      "description": "List all sales links. Returns array.",
+      "method": "GET",
+      "path": "/crm/sales-links",
+      "params": []
+    },
+    {
+      "name": "security_codes_get",
+      "description": "Get a security code by ID. Required: id.",
+      "method": "GET",
+      "path": "/pms/security-codes/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The security code identifier",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "security_codes_list",
+      "description": "List all security codes. Returns array.",
+      "method": "GET",
+      "path": "/pms/security-codes",
+      "params": []
+    }
+  ]
+}
